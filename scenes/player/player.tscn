@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_controller"]
+[ext_resource type="PackedScene" path="res://scenes/ui/interaction_hud.tscn" id="2_hud"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.35
@@ -42,3 +43,5 @@ material_override = SubResource("Material_sleeve")
 position = Vector3(0.38, -0.38, -0.62)
 mesh = SubResource("BoxMesh_arm")
 material_override = SubResource("Material_sleeve")
+
+[node name="InteractionHUD" parent="." instance=ExtResource("2_hud")]

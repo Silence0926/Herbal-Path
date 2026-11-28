@@ -1,0 +1,57 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/herbs/herb_specimen.gd" id="1_herb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_specimen"]
+size = Vector3(0.7, 1.7, 0.7)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_stem"]
+top_radius = 0.025
+bottom_radius = 0.035
+height = 1.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_leaf"]
+radius = 0.22
+height = 0.12
+
+[sub_resource type="StandardMaterial3D" id="Material_leaf"]
+albedo_color = Color(0.25, 0.48, 0.31, 1)
+roughness = 0.95
+
+[node name="HerbSpecimen" type="StaticBody3D"]
+script = ExtResource("1_herb")
+interaction_verb = "观察 / Inspect"
+herb_id = "demo.herb.unidentified.001"
+common_name_zh = "未鉴定药材样本"
+common_name_en = "Unidentified Herb Specimen"
+observation_note_zh = "这是用于交互流程测试的几何占位样本，尚未对应真实植物物种。"
+observation_note_en = "This geometric placeholder is for interaction testing and is not assigned to a real plant species."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.85, 0)
+shape = SubResource("BoxShape3D_specimen")
+
+[node name="Stem" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.5, 0)
+mesh = SubResource("CylinderMesh_stem")
+surface_material_override/0 = SubResource("Material_leaf")
+
+[node name="LeafCenter" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.95, 0)
+scale = Vector3(0.9, 1.5, 0.8)
+mesh = SubResource("SphereMesh_leaf")
+surface_material_override/0 = SubResource("Material_leaf")
+
+[node name="LeafLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-0.16, 0.72, 0)
+rotation_degrees = Vector3(0, 0, -28)
+scale = Vector3(1.0, 1.4, 0.8)
+mesh = SubResource("SphereMesh_leaf")
+surface_material_override/0 = SubResource("Material_leaf")
+
+[node name="LeafRight" type="MeshInstance3D" parent="."]
+position = Vector3(0.16, 1.15, 0)
+rotation_degrees = Vector3(0, 0, 28)
+scale = Vector3(1.0, 1.4, 0.8)
+mesh = SubResource("SphereMesh_leaf")
+surface_material_override/0 = SubResource("Material_leaf")

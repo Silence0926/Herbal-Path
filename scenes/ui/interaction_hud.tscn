@@ -1,0 +1,47 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/interaction_hud.gd" id="1_hud"]
+
+[node name="InteractionHUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="PromptLabel" type="Label" parent="."]
+visible = false
+anchors_preset = 10
+anchor_left = 0.25
+anchor_top = 0.86
+anchor_right = 0.75
+anchor_bottom = 0.96
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 22
+text = "E — Inspect"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResultPanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 10
+anchor_left = 0.5
+anchor_top = 0.08
+anchor_right = 0.5
+anchor_bottom = 0.08
+offset_left = -260.0
+offset_top = 0.0
+offset_right = 260.0
+offset_bottom = 148.0
+grow_horizontal = 2
+
+[node name="ResultLabel" type="Label" parent="ResultPanel"]
+custom_minimum_size = Vector2(500, 120)
+theme_override_colors/font_color = Color(0.08, 0.12, 0.14, 1)
+theme_override_font_sizes/font_size = 18
+text = "Herb inspection"
+autowrap_mode = 3

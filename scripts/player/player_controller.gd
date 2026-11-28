@@ -12,6 +12,7 @@ class_name HerbalPathPlayer
 
 @onready var head: Node3D = $Head
 @onready var interaction_ray: RayCast3D = $Head/Camera3D/InteractionRay
+@onready var interaction_hud: HerbalPathInteractionHUD = $InteractionHUD
 
 var gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
 var look_enabled: bool = true
@@ -34,6 +35,19 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if event.is_action_pressed("interact"):
 		_interact()
+
+
+func _process(_delta: float) -> void:
+	if not interaction_ray.is_colliding():
+		interaction_hud.set_prompt("")
+		return
+
+	var target := interaction_ray.get_collider()
+	if target is HerbalPathInteractable:
+		var interactable := target as HerbalPathInteractable
+		interaction_hud.set_prompt(interactable.get_interaction_prompt())
+	else:
+		interaction_hud.set_prompt("")
 
 
 func _physics_process(delta: float) -> void:
@@ -61,5 +75,9 @@ func _interact() -> void:
 		return
 
 	var target := interaction_ray.get_collider()
-	if target != null and target.has_method("interact"):
-		target.interact(self)
+	if target is not HerbalPathInteractable:
+		return
+
+	var interactable := target as HerbalPathInteractable
+	var result: Dictionary = interactable.interact(self)
+	interaction_hud.show_result(result)
