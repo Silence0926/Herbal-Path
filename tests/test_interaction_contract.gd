@@ -23,6 +23,11 @@ func _run_tests() -> void:
 	assert(result.get("title", "") == "测试药材 / Test Herb", "The result title should be bilingual.")
 	assert(result.get("message", "") == "叶片呈对生排列。\nLeaves are arranged in opposite pairs.", "The observation note should be bilingual.")
 
+	specimen.herb_id = ""
+	var invalid_result: Dictionary = specimen.interact(null)
+	assert(not invalid_result.get("success", true), "A specimen without a stable ID must fail safely.")
+	assert(invalid_result.get("kind", "") == "invalid_herb_specimen", "Invalid specimen data should have an explicit failure kind.")
+
 	specimen.free()
-	print("PASS: herb specimen interaction contract")
+	print("PASS: herb specimen interaction contract and invalid-data handling")
 	quit(0)
