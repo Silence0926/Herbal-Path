@@ -29,6 +29,9 @@ jobs:
       - name: Import and parse project
         run: godot --headless --editor --path . --quit
 
+      - name: Run GDScript interaction contract tests
+        run: godot --headless --path . --script res://tests/test_interaction_contract.gd
+
       - name: Launch main scene headlessly
         run: godot --headless --path . --quit-after 3
 
