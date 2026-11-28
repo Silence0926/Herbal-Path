@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/herbs/herb_specimen.tscn" id="2_herb"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
 size = Vector3(80, 1, 80)
@@ -26,3 +27,6 @@ shadow_enabled = true
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
 position = Vector3(0, 0, 4)
+
+[node name="HerbSpecimen" parent="." instance=ExtResource("2_herb")]
+position = Vector3(0, 0, 1.5)
