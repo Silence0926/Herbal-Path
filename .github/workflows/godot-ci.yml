@@ -32,6 +32,15 @@ jobs:
       - name: Launch main scene headlessly
         run: godot --headless --path . --quit-after 3
 
+      - name: Diagnose scene with software OpenGL renderer
+        shell: bash
+        run: |
+          command -v xvfb-run
+          command -v glxinfo || true
+          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 godot --path . --rendering-method gl_compatibility --quit-after 3 2>&1 | tee /tmp/godot-software-render.log
+          echo "=== Renderer diagnostics: ERROR/WARNING lines ==="
+          grep -E '^(ERROR|WARNING):' /tmp/godot-software-render.log || true
+
       - name: Export Windows build
         run: |
           mkdir -p build
