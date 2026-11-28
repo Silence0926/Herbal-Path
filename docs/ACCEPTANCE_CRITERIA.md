@@ -2,8 +2,10 @@
 
 ## Gate 0 — Project Integrity / 项目完整性
 
-- [ ] Project opens in the documented Godot 4.x version without parse errors.
-- [ ] Main scene launches.
+- [x] Project imports and parses in the pinned Godot 4.3.0 cloud headless environment.
+- [x] Configured main scene launches in Godot 4.3.0 headless smoke test.
+- [ ] Windows x86_64 CI export produces a non-empty executable artifact.
+- [ ] Exported Windows executable launches on a clean Windows test environment.
 - [ ] Repository contains no credentials, signing keys, or private user data.
 - [ ] Project conventions and current limitations are documented.
 
@@ -37,5 +39,6 @@
 - [ ] Android export passes touch-control and performance tests on named devices.
 - [ ] iOS export passes signing, installation, and interaction tests on named devices.
 
-A checkbox is not complete until a reproducible test or review record exists.
-没有可复现的测试或审查记录，不得将验收项标记为完成。
+A checkbox is complete only when a reproducible test or review record exists. Cloud headless validation and export are not substitutes for interactive device acceptance.
+
+只有存在可复现的测试或审查记录，才能勾选完成。云端无头验证和导出不能替代真实设备交互验收。
