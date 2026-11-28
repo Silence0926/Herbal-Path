@@ -1,4 +1,5 @@
 extends CanvasLayer
+class_name HerbalPathInteractionHUD
 
 @onready var prompt_label: Label = $PromptLabel
 @onready var result_panel: PanelContainer = $ResultPanel
