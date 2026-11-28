@@ -1,6 +1,8 @@
 extends SceneTree
 
 const HerbSpecimen = preload("res://scripts/herbs/herb_specimen.gd")
+const MainScene = preload("res://scenes/main.tscn")
+const InteractionHUD = preload("res://scripts/ui/interaction_hud.gd")
 
 
 func _initialize() -> void:
@@ -27,7 +29,17 @@ func _run_tests() -> void:
 	var invalid_result: Dictionary = specimen.interact(null)
 	assert(not invalid_result.get("success", true), "A specimen without a stable ID must fail safely.")
 	assert(invalid_result.get("kind", "") == "invalid_herb_specimen", "Invalid specimen data should have an explicit failure kind.")
-
 	specimen.free()
-	print("PASS: herb specimen interaction contract and invalid-data handling")
+
+	var world: Node3D = MainScene.instantiate()
+	root.add_child(world)
+	var placed_specimen := world.get_node("HerbSpecimen") as HerbSpecimen
+	assert(placed_specimen != null, "The main world should contain the herb specimen.")
+	assert(placed_specimen.herb_id == "demo.herb.unidentified.001", "The placed specimen should use its stable content ID.")
+
+	var player := world.get_node("Player")
+	assert(player.get_node("InteractionHUD") is InteractionHUD, "The player should have the interaction feedback HUD.")
+	world.free()
+
+	print("PASS: herb inspection contract, invalid-data handling, and world wiring")
 	quit(0)
